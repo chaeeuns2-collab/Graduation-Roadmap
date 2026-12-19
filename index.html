@@ -473,8 +473,8 @@ body{font-family:var(--sans);font-size:16px;line-height:1.6;background:var(--gro
 .rules-k{margin:0 0 -8px;text-align:center;font-size:14px;font-weight:600;color:var(--ink-2)}
 
 /* first visit: background first, then everything rises in */
-.intro .rv{opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i,0) * 90ms + 250ms)}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.intro .rv{opacity:0;animation:rise 1.8s cubic-bezier(.25,.6,.3,1) forwards;animation-delay:calc(var(--i,0) * 140ms + 700ms)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* detail below */
 .wrap{max-width:1280px;margin:0 auto;padding:8px clamp(16px,4vw,40px) 24px}
@@ -607,7 +607,7 @@ var FONTS='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel=
 var JSZIP_SRC='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
 var ALLOWED=['gif','png','jpg','jpeg','webp','mp4','webm','txt','json','md','docx','pptx','epub','csv','ttf','html','svg','pdf','xlsx','zip'];
 var app=document.getElementById('app');
-setTimeout(function(){document.body.classList.remove('intro');},3200);
+setTimeout(function(){document.body.classList.remove('intro');},5600);
 var ed=document.createElement('aside');ed.className='drawer';ed.id='editor';ed.hidden=true;ed.setAttribute('aria-label','콘텐츠 편집');document.body.appendChild(ed);
 var toastEl=document.createElement('div');toastEl.className='toast';toastEl.hidden=true;toastEl.setAttribute('role','status');document.body.appendChild(toastEl);
 
