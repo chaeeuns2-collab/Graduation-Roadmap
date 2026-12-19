@@ -563,6 +563,8 @@ body{font-family:var(--sans);font-size:16px;line-height:1.6;background:var(--gro
 }
 
 /* phone: detail panel sized for small screens */
+br.mbr{display:none}
+@media (max-width:640px){br.mbr{display:inline}}
 @media (max-width:640px){
   .wrap{padding-inline:10px}
   .p-main{padding:20px 14px;font-size:16px}
@@ -921,7 +923,34 @@ function renderMain(){
  app.innerHTML=hero()+'<main class="wrap" lang="'+lang+'">'+(state.steps.length?panel():'')+'</main>'+
   '<footer class="site-foot"><p>'+esc(PT('footnote'))+'</p><p>'+T('updated')+' '+esc(fmtDate(state.updatedAt))+'</p><p class="font-credit">'+(lang==='en'?'Title typeface: TMON font (TMON)':'제목 글꼴: 티몬체(티몬)')+'</p></footer>';
  watchWires();
+ phoneBreaks();
  revealPanel();
+}
+/* phone-only line breaks: before long (…) notes, after commas in table cells, before each → step */
+function phoneBreaks(){
+ var pn=document.getElementById('panel');if(!pn)return;
+ pn.querySelectorAll('.md li,.md p,.facts dd').forEach(function(el){
+  var isDD=el.tagName==='DD',arrows=(el.textContent.match(/→/g)||[]).length>=3,depth=0,nodes=[];
+  var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n;
+  while((n=w.nextNode()))if(n.parentNode.closest('li,p,dd')===el)nodes.push(n);
+  nodes.forEach(function(node){
+   var t=node.nodeValue,out=[],buf='',i,c;
+   function brk(){out.push(buf);out.push(null);buf='';}
+   for(i=0;i<t.length;i++){
+    c=t.charAt(i);
+    if(c==='('&&!arrows&&depth===0&&i>0&&t.charAt(i-1)===' '){var e=t.indexOf(')',i);if(e<0||e-i>5)brk();}
+    if(c==='→'&&arrows&&depth===0&&buf.trim())brk();
+    if(c==='(')depth++;else if(c===')'&&depth>0)depth--;
+    buf+=c;
+    if(c===','&&isDD&&depth===0){if(t.charAt(i+1)===' '){buf+=' ';i++;}brk();}
+   }
+   out.push(buf);
+   if(out.length<2)return;
+   var f=document.createDocumentFragment();
+   out.forEach(function(x){if(x===null){var b=document.createElement('br');b.className='mbr';f.appendChild(b);}else if(x)f.appendChild(document.createTextNode(x));});
+   node.parentNode.replaceChild(f,node);
+  });
+ });
 }
 var revIO=null;
 function revealPanel(){
