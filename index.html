@@ -934,7 +934,8 @@ function phoneBreaks(){
   var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n;
   while((n=w.nextNode()))if(n.parentNode.closest('li,p,dd')===el)nodes.push(n);
   nodes.forEach(function(node){
-   var t=node.nodeValue,out=[],buf='',i,c;
+   var t=node.nodeValue.replace(/(\d), (?=\d)/g,'$1,\u00A0').replace(/(\S) (후|중|전|초|말)(?=$|[\s,.)])/g,'$1\u00A0$2'),out=[],buf='',i,c;
+   if(isDD&&el.textContent.length<=30)t=t.replace(/ (?!\d)/g,'\u00A0');
    function brk(){out.push(buf);out.push(null);buf='';}
    for(i=0;i<t.length;i++){
     c=t.charAt(i);
@@ -942,10 +943,10 @@ function phoneBreaks(){
     if(c==='→'&&arrows&&depth===0&&buf.trim())brk();
     if(c==='(')depth++;else if(c===')'&&depth>0)depth--;
     buf+=c;
-    if(c===','&&isDD&&depth===0){if(t.charAt(i+1)===' '){buf+=' ';i++;}brk();}
+    if(c===','&&isDD&&depth===0&&!/\d/.test(t.charAt(i-1))){if(t.charAt(i+1)===' '){buf+=' ';i++;}brk();}
    }
    out.push(buf);
-   if(out.length<2)return;
+   if(out.length<2){if(t!==node.nodeValue)node.nodeValue=t;return;}
    var f=document.createDocumentFragment();
    out.forEach(function(x){if(x===null){var b=document.createElement('br');b.className='mbr';f.appendChild(b);}else if(x)f.appendChild(document.createTextNode(x));});
    node.parentNode.replaceChild(f,node);
