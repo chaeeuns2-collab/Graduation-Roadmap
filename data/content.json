@@ -1,6 +1,6 @@
 {
   "_안내": "이 파일의 글을 고치면 페이지에 반영돼요. ko는 한국어, en은 영어예요. en을 비워 두면 English 화면에도 한국어가 보여요. 자세한 방법은 README.md를 보세요.",
-  "updatedAt": "2026-09-28",
+  "updatedAt": "2026-12-23",
   "mascotImg": "images/technyong.png",
   "page": {
     "eyebrow": {
@@ -103,6 +103,7 @@
           "- 지정된 필수 교과목을 이수한 경우",
           "- 외국인학생의 경우 입학전형 시 정한 별도의 기준을 충족하는 경우",
           "- 상시 연구활동종사자 안전교육을 이수하고 수료증을 발급받은 경우",
+          "※ 일반대학원 석사 · 박사 · 석박통합과정의 수료학점에는 **(전공필수) 논문연구과목 6학점이 포함되지 않습니다.**",
           "※ (초과학기자) 수업연한 이내에 수료학점을 이수하지 못한 학생이 미달된 수료학점을 취득하려면 수강신청 학점에 따라 등록금을 납부해야 합니다. 3학점까지는 해당학기 등록금의 1/2, 4학점 이상은 해당학기 등록금 전액"
         ],
         "en": [
@@ -113,6 +114,7 @@
           "- Complete the designated required courses",
           "- International students: meet any additional criteria set at admission",
           "- Complete the safety training for regular research personnel and obtain the certificate",
+          "※ For Master's, Ph.D., and Integrated M.S.–Ph.D. students in the General Graduate School, the credits required for completion **do not include the 6 credits of Thesis Research (required major courses).**",
           "※ (Students in extra semesters) Students who did not earn the required credits within the period of study must pay tuition based on the credits they register for: up to 3 credits, 1/2 of that semester's tuition; 4 credits or more, the full tuition for that semester"
         ]
       },
@@ -541,6 +543,7 @@
           "@접수 시작: 1학기 5월, 2학기 11월",
           "@제출 장소: 학과사무실",
           "@제출 자격: 학위논문제출자격요건 충족자( 수료 요건 충족(당해 학기 충족 예정), 학위자격시험 합격, 연구실적물 제출, 연구윤리교육 이수)",
+          "@제출 시한: 석사과정은 수료 후 **3년** 이내, 박사과정은 수료 후 **5년** 이내 (군 복무 기간 제외). 다만 부득이하다고 인정할 때 연기신청서를 제출하는 경우 1년 연장할 수 있음",
           "@최종 논문 심사 결과서 제출: 1학기 6월 중순, 2학기 12월 중순",
           "## 논문 제출 예정자 등록(접수)",
           "### 1. 학위청구논문 심사원",
@@ -586,6 +589,7 @@
           "@Submission opens: May (Spring), November (Fall)",
           "@Where to submit: Department office",
           "@Eligibility: Students who meet the thesis submission requirements (course completion requirements met or expected to be met this semester, Degree Qualifying Exam passed, research output submitted, research ethics training completed)",
+          "@Deadline: Within **3 years** of course completion for Master's students and **5 years** for Ph.D. students (excluding military service). If the circumstances are recognized as unavoidable, the deadline may be extended by 1 year by submitting a postponement request",
           "@Submission of Final Thesis/Dissertation Defense Results: Mid-June for the 1st semester, Mid-December for the 2nd semester",
           "## Thesis Submission Registration",
           "### 1. Degree Thesis Review Application",
